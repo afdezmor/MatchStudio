@@ -359,7 +359,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={team.crest}
                       teamId={selectedTeamId}
                       alt="Escudo local"
-                      size={68}
+                      size={86}
                     />
                   )}
 
@@ -369,7 +369,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={fields.opponentCrest}
                       teamId={fields.opponentAfadeTeamId ?? undefined}
                       alt="Escudo local"
-                      size={68}
+                      size={86}
                     />
                   )}
 
@@ -391,7 +391,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={team.crest}
                       teamId={selectedTeamId}
                       alt="Escudo visitante"
-                      size={68}
+                      size={86}
                     />
                   )}
 
@@ -401,7 +401,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={fields.opponentCrest}
                       teamId={fields.opponentAfadeTeamId ?? undefined}
                       alt="Escudo visitante"
-                      size={68}
+                      size={86}
                     />
                   )}
 

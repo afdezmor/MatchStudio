@@ -144,6 +144,24 @@
   font-size: 9px;
 }
 
+.poster-kind-result .poster-score {
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.poster-kind-result .poster-score .crest-frame {
+  width: 86px;
+  height: 86px;
+}
+
+.poster-kind-result .poster-score > div > span {
+  max-width: 100%;
+  font: 800 12px/1.15 Arial, sans-serif;
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
 /* Filas de clasificación: rejilla contenida y adaptable al número de equipos. */
 .poster-kind-standings .poster-content {
   justify-content: flex-start;
