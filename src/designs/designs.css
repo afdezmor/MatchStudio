@@ -254,10 +254,56 @@
   overflow-wrap: anywhere;
 }
 
+.poster-kind-mvp .mvp-matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 3px;
+  padding: 11px 9px;
+  border-top: 1px solid color-mix(in srgb, currentColor, transparent 58%);
+  border-bottom: 1px solid color-mix(in srgb, currentColor, transparent 58%);
+  font: 800 12px/1.15 Arial, sans-serif;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.poster-kind-mvp .mvp-matchup > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.poster-kind-mvp .mvp-matchup > b {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--poster-primary), transparent 30%);
+  border-radius: 50%;
+  color: var(--poster-primary);
+  font: 800 8px/1 'Courier New', monospace;
+}
+
 .saved-thumb .poster-kind-mvp .mvp-photo {
   width: min(100%, 92px);
   height: 92px;
   margin-bottom: 5px;
+}
+
+.saved-thumb .poster-kind-mvp .mvp-matchup {
+  gap: 4px;
+  margin-top: 0;
+  padding: 4px 2px;
+  font-size: 6px;
+}
+
+.saved-thumb .poster-kind-mvp .mvp-matchup > b {
+  width: 18px;
+  height: 18px;
+  font-size: 5px;
 }
 
 /* Filas de clasificación: rejilla contenida y adaptable al número de equipos. */

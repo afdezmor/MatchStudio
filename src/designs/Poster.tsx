@@ -240,14 +240,10 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
             <span className="poster-kicker">QUINTETO INICIAL</span>
             <h1>{title}</h1>
 
-            <div className="poster-match-line">
-              {club}
-              {fields.opponent && (
-                <>
-                  {' '}
-                  <b>VS</b> {fields.opponent}
-                </>
-              )}
+            <div className="mvp-matchup">
+              <span>{club}</span>
+              <b>VS</b>
+              <span>{fields.opponent || 'RIVAL'}</span>
             </div>
 
             <div
