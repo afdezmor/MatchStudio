@@ -496,7 +496,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                 {fields.playerName || 'NOMBRE DEL JUGADOR'}
               </div>
 
-              <div className="mvp-stats">
+              <div className={`mvp-stats ${fields.stats ? 'has-stats' : 'mvp-highlight-label'}`}>
                 {fields.stats || 'DESTACADO DEL PARTIDO'}
               </div>
             </div>
