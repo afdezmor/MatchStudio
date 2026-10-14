@@ -15,11 +15,11 @@
 }
 
 .poster-kind-matchday .poster-versus .poster-team-badge-circle {
-  width: 68px;
-  height: 68px;
-  min-width: 68px;
-  min-height: 68px;
-  flex: 0 0 68px;
+  width: 84px;
+  height: 84px;
+  min-width: 84px;
+  min-height: 84px;
+  flex: 0 0 84px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -30,9 +30,9 @@
 .poster-kind-matchday .poster-versus .poster-team-badge-circle .crest-frame {
   display: block;
   position: relative;
-  width: 68px;
-  height: 68px;
-  flex: 0 0 68px;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -52,6 +52,9 @@
   min-width: 0;
   margin: 0;
   text-align: center;
+  font: 800 13px/1.15 Arial, sans-serif;
+  letter-spacing: 0.015em;
+  text-wrap: pretty;
   white-space: normal;
   overflow-wrap: anywhere;
 }

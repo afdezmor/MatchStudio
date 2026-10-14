@@ -550,7 +550,7 @@ function TeamBadge({
             src={crest}
             teamId={teamId}
             alt={`Escudo de ${name}`}
-            size={68}
+            size={84}
             ignorePositionAdjustment
           />
         ) : (
