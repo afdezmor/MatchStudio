@@ -18,6 +18,7 @@ export interface DesignFields {
   message: string
   players: string
   goalkeeper: string
+  secondGoalkeeper: string
   captain: string
   homeTeam: string
   awayTeam: string
@@ -67,7 +68,7 @@ export const templateLabels: Record<TemplateStyle, string> = {
 export function createFields(team: Team): DesignFields {
   return {
     opponent: '', opponentAfadeTeamId: null, matchId: '', date: '', time: '', venue: '', competition: '', round: '', headline: '', message: '',
-    players: '', goalkeeper: '', captain: '', homeTeam: team.shortName || team.name || 'Local', awayTeam: '',
+    players: '', goalkeeper: '', secondGoalkeeper: '', captain: '', homeTeam: team.shortName || team.name || 'Local', awayTeam: '',
     homeGoals: '', awayGoals: '', scorers: '', mvpPlayerId: '', playerName: '', playerNumber: '', playerPhoto: '', opponentCrest: '', teamLocation: 'home', callupPlayers: [], lineupPlayers: [], stats: '',
     primaryColor: team.primaryColor, secondaryColor: team.secondaryColor, accentColor: team.accentColor,
     showCrest: true, showCallupPhotos: true, showDate: true, playerPositions: {}, standingsSnapshot: [], standingsCount: 0,

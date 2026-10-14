@@ -217,15 +217,13 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                     <span className="roster-name">
                       <strong>{player.displayName || player.name}</strong>
                       <small>{player.position}</small>
+                      {(player.id === fields.goalkeeper || player.id === fields.secondGoalkeeper || player.id === fields.captain) && (
+                        <span className="roster-roles">
+                          {(player.id === fields.goalkeeper || player.id === fields.secondGoalkeeper) && <i className="role-badge goalkeeper-badge">PORTERO</i>}
+                          {player.id === fields.captain && <i className="role-badge captain-badge">CAPITÁN</i>}
+                        </span>
+                      )}
                     </span>
-
-                    {player.id === fields.goalkeeper && (
-                      <i className="role-badge">PORTERO</i>
-                    )}
-
-                    {player.id === fields.captain && (
-                      <i className="role-badge">CAPITÁN</i>
-                    )}
                   </div>
                 ))
               ) : (

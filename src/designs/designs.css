@@ -131,6 +131,57 @@
   font-size: 8px;
 }
 
+.poster-kind-callup .roster-player > .roster-name {
+  overflow: visible;
+  white-space: normal;
+}
+
+.poster-kind-callup .roster-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  margin-top: 1px;
+}
+
+.poster-kind-callup .role-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 14px;
+  padding: 2px 4px;
+  border: 1px solid;
+  border-radius: 3px;
+  font: 800 6px/1 Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+.poster-kind-callup .goalkeeper-badge {
+  border-color: color-mix(in srgb, var(--poster-accent), transparent 25%);
+  background: color-mix(in srgb, var(--poster-accent), transparent 88%);
+  color: var(--poster-accent);
+}
+
+.poster-kind-callup .captain-badge {
+  border-color: color-mix(in srgb, var(--poster-primary), transparent 25%);
+  background: color-mix(in srgb, var(--poster-primary), transparent 88%);
+  color: var(--poster-primary);
+}
+
+.poster-minimal.poster-kind-callup .goalkeeper-badge {
+  border-color: #7882b0;
+  background: #e5e7f1;
+  color: #343d69;
+}
+
+.poster-minimal.poster-kind-callup .captain-badge {
+  border-color: #829148;
+  background: #e9eddb;
+  color: #455021;
+}
+
 .poster-kind-callup .poster-roster.dense .roster-portrait {
   width: 34px;
   height: 34px;
