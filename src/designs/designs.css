@@ -417,3 +417,60 @@
   .standing-row { gap: 4px; padding: 4px; }
   .standing-club small { font-size: 7px; }
 }
+
+/* Alineación: foto o dorsal siempre ocupan el mismo marcador circular. */
+.poster-kind-lineup .pitch-player .pitch-avatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: var(--poster-accent);
+  color: #111;
+  font: 700 11px/1 Arial, sans-serif;
+}
+
+.poster-kind-lineup .pitch-player .pitch-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.poster-kind-lineup .pitch-player .pitch-avatar > b {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  text-shadow: none;
+}
+
+.poster-kind-lineup .pitch-player .pitch-number {
+  max-width: 68px;
+  color: currentColor;
+  font: 700 6px/1.1 Arial, sans-serif;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px #0008;
+}
+
+.poster-minimal.poster-kind-lineup .pitch-player .pitch-number {
+  color: #171a14;
+  text-shadow: none;
+}
+
+.saved-thumb .poster-kind-lineup .pitch-player .pitch-avatar {
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+  font-size: 6px;
+}
+
+.saved-thumb .poster-kind-lineup .pitch-player .pitch-number {
+  font-size: 4px;
+}

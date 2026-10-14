@@ -39,6 +39,7 @@ export interface DesignFields {
   accentColor: string
   showCrest: boolean
   showCallupPhotos: boolean
+  showLineupPhotos: boolean
   showDate: boolean
   playerPositions: Record<string, { x: number; y: number }>
   standingsSnapshot: ApiStanding[]
@@ -71,7 +72,7 @@ export function createFields(team: Team): DesignFields {
     players: '', goalkeeper: '', secondGoalkeeper: '', captain: '', homeTeam: team.shortName || team.name || 'Local', awayTeam: '',
     homeGoals: '', awayGoals: '', scorers: '', mvpPlayerId: '', playerName: '', playerNumber: '', playerPhoto: '', opponentCrest: '', teamLocation: 'home', callupPlayers: [], lineupPlayers: [], stats: '',
     primaryColor: team.primaryColor, secondaryColor: team.secondaryColor, accentColor: team.accentColor,
-    showCrest: true, showCallupPhotos: true, showDate: true, playerPositions: {}, standingsSnapshot: [], standingsCount: 0,
+    showCrest: true, showCallupPhotos: true, showLineupPhotos: true, showDate: true, playerPositions: {}, standingsSnapshot: [], standingsCount: 0,
   }
 }
 

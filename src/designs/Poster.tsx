@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useState } from 'react'
 import { Shield } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import type { DesignFields, DesignKind, TemplateStyle } from './model'
@@ -23,6 +23,29 @@ const formatDate = (date: string, time: string) => {
     : date
 
   return [spanish, time].filter(Boolean).join(' · ')
+}
+
+function LineupAvatar({
+  photo,
+  number,
+  showPhoto
+}: {
+  photo: string
+  number: number
+  showPhoto: boolean
+}) {
+  const [failedPhoto, setFailedPhoto] = useState('')
+  const hasPhoto = showPhoto && Boolean(photo) && failedPhoto !== photo
+
+  return (
+    <span className={`pitch-avatar ${hasPhoto ? 'has-photo' : ''}`}>
+      {hasPhoto ? (
+        <img src={photo} alt="" onError={() => setFailedPhoto(photo)} />
+      ) : (
+        <b aria-hidden="true">{number || '•'}</b>
+      )}
+    </span>
+  )
 }
 
 const Poster = forwardRef<HTMLElement, Props>(function Poster(
@@ -314,15 +337,17 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                         : undefined
                     }
                   >
-                    <span>
-                      {player.photo ? (
-                        <img src={player.photo} alt="" />
-                      ) : (
-                        player.number || '•'
-                      )}
-                    </span>
+                    <LineupAvatar
+                      photo={player.photo}
+                      number={player.number}
+                      showPhoto={fields.showLineupPhotos !== false}
+                    />
 
                     <b>{player.displayName || player.name}</b>
+
+                    <small className="pitch-number">
+                      #{player.number}{player.position ? ` · ${player.position}` : ''}
+                    </small>
 
                     {player.id === fields.goalkeeper && (
                       <i className="role-badge">POR</i>
