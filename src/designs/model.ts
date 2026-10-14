@@ -24,6 +24,7 @@ export interface DesignFields {
   homeGoals: string
   awayGoals: string
   scorers: string
+  mvpPlayerId: string
   playerName: string
   playerNumber: string
   playerPhoto: string
@@ -67,7 +68,7 @@ export function createFields(team: Team): DesignFields {
   return {
     opponent: '', opponentAfadeTeamId: null, matchId: '', date: '', time: '', venue: '', competition: '', round: '', headline: '', message: '',
     players: '', goalkeeper: '', captain: '', homeTeam: team.shortName || team.name || 'Local', awayTeam: '',
-    homeGoals: '', awayGoals: '', scorers: '', playerName: '', playerNumber: '', playerPhoto: '', opponentCrest: '', teamLocation: 'home', callupPlayers: [], lineupPlayers: [], stats: '',
+    homeGoals: '', awayGoals: '', scorers: '', mvpPlayerId: '', playerName: '', playerNumber: '', playerPhoto: '', opponentCrest: '', teamLocation: 'home', callupPlayers: [], lineupPlayers: [], stats: '',
     primaryColor: team.primaryColor, secondaryColor: team.secondaryColor, accentColor: team.accentColor,
     showCrest: true, showCallupPhotos: true, showDate: true, playerPositions: {}, standingsSnapshot: [], standingsCount: 0,
   }
