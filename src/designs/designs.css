@@ -254,37 +254,49 @@
   overflow-wrap: anywhere;
 }
 
-.poster-kind-mvp .mvp-matchup {
+.poster-kind-mvp .mvp-matchup,
+.poster-kind-lineup .mvp-matchup {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   margin-top: 3px;
-  padding: 11px 9px;
+  padding: 9px 8px;
   border-top: 1px solid color-mix(in srgb, currentColor, transparent 58%);
   border-bottom: 1px solid color-mix(in srgb, currentColor, transparent 58%);
-  font: 800 12px/1.15 Arial, sans-serif;
-  letter-spacing: 0.02em;
+  font: 800 clamp(10px, 2.9vw, 12px)/1.12 Arial, sans-serif;
+  letter-spacing: 0.025em;
   text-align: center;
   text-transform: uppercase;
 }
 
-.poster-kind-mvp .mvp-matchup > span {
+.poster-kind-mvp .mvp-matchup > span,
+.poster-kind-lineup .mvp-matchup > span {
   min-width: 0;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
-.poster-kind-mvp .mvp-matchup > b {
+.poster-kind-mvp .mvp-matchup > b,
+.poster-kind-lineup .mvp-matchup > b {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--poster-primary), transparent 30%);
+  border: 1px solid color-mix(in srgb, var(--poster-primary), transparent 22%);
   border-radius: 50%;
+  background: color-mix(in srgb, var(--poster-primary), transparent 91%);
   color: var(--poster-primary);
-  font: 800 8px/1 'Courier New', monospace;
+  font: 800 8px/1 Arial, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.poster-kind-lineup .mvp-matchup {
+  gap: 6px;
+  margin-top: -3px;
+  padding: 7px 6px;
+  font-size: 11px;
 }
 
 .saved-thumb .poster-kind-mvp .mvp-photo {
@@ -293,14 +305,16 @@
   margin-bottom: 5px;
 }
 
-.saved-thumb .poster-kind-mvp .mvp-matchup {
+.saved-thumb .poster-kind-mvp .mvp-matchup,
+.saved-thumb .poster-kind-lineup .mvp-matchup {
   gap: 4px;
   margin-top: 0;
   padding: 4px 2px;
   font-size: 6px;
 }
 
-.saved-thumb .poster-kind-mvp .mvp-matchup > b {
+.saved-thumb .poster-kind-mvp .mvp-matchup > b,
+.saved-thumb .poster-kind-lineup .mvp-matchup > b {
   width: 18px;
   height: 18px;
   font-size: 5px;

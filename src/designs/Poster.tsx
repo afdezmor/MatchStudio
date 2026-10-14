@@ -48,6 +48,16 @@ function LineupAvatar({
   )
 }
 
+function TeamMatchup({ club, opponent }: { club: string; opponent: string }) {
+  return (
+    <div className="mvp-matchup">
+      <span>{club}</span>
+      <b>VS</b>
+      <span>{opponent || 'RIVAL'}</span>
+    </div>
+  )
+}
+
 const Poster = forwardRef<HTMLElement, Props>(function Poster(
   { kind, template, fields, team, standings = [], onPlayerPosition },
   ref
@@ -263,11 +273,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
             <span className="poster-kicker">QUINTETO INICIAL</span>
             <h1>{title}</h1>
 
-            <div className="mvp-matchup">
-              <span>{club}</span>
-              <b>VS</b>
-              <span>{fields.opponent || 'RIVAL'}</span>
-            </div>
+            <TeamMatchup club={club} opponent={fields.opponent} />
 
             <div
               className="poster-pitch"
@@ -520,15 +526,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
               </div>
             </div>
 
-            <div className="poster-match-line">
-              {club}
-              {fields.opponent && (
-                <>
-                  {' '}
-                  <b>VS</b> {fields.opponent}
-                </>
-              )}
-            </div>
+            <TeamMatchup club={club} opponent={fields.opponent} />
           </>
         )}
 
