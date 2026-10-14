@@ -196,8 +196,10 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
             <span className="poster-kicker">CONVOCATORIA</span>
             <h1>{title}</h1>
 
-            <div className="poster-match-line">
-              {club} <b>VS</b> {fields.opponent || 'RIVAL'}
+            <div className="poster-match-line callup-match-line">
+              <span>{club}</span>
+              <b>VS</b>
+              <span>{fields.opponent || 'RIVAL'}</span>
             </div>
 
             <div className={`poster-roster ${callup.length > 10 ? 'dense' : ''}`}>

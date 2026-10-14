@@ -76,9 +76,9 @@
 
 /* El retrato del cartel mantiene un marco cuadrado aunque la fila sea flexible. */
 .poster-kind-callup .roster-portrait {
-  width: 32px;
-  height: 32px;
-  flex: 0 0 32px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
@@ -90,6 +90,58 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.poster-kind-callup .callup-match-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  font: 800 13px/1.15 Arial, sans-serif;
+  letter-spacing: 0.015em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.poster-kind-callup .callup-match-line span {
+  max-width: 43%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.poster-kind-callup .poster-roster {
+  max-height: 350px;
+  overflow: visible;
+  gap: 7px 8px;
+}
+
+.poster-kind-callup .roster-player {
+  gap: 7px;
+  padding: 5px 6px;
+}
+
+.poster-kind-callup .roster-name strong {
+  font-size: 10px;
+}
+
+.poster-kind-callup .roster-name small {
+  font-size: 8px;
+}
+
+.poster-kind-callup .poster-roster.dense .roster-portrait {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+
+.poster-kind-callup .poster-roster.dense .roster-player {
+  gap: 5px;
+  padding: 3px 4px;
+}
+
+.poster-kind-callup .poster-roster.dense .roster-name strong {
+  font-size: 9px;
 }
 
 /* Filas de clasificación: rejilla contenida y adaptable al número de equipos. */
