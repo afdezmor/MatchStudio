@@ -1,0 +1,175 @@
+
+/* Centrado de los escudos exclusivamente en Match Day */
+.poster-kind-matchday .poster-versus {
+  align-items: center;
+}
+
+.poster-kind-matchday .poster-versus .poster-team-badge {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.poster-kind-matchday .poster-versus .poster-team-badge-circle {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  min-height: 68px;
+  flex: 0 0 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.poster-kind-matchday .poster-versus .poster-team-badge-circle .crest-frame {
+  display: block;
+  position: relative;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.poster-kind-matchday .poster-versus .poster-team-badge-circle .crest-frame > img {
+  position: absolute;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.poster-kind-matchday .poster-versus .poster-team-badge-name {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.poster-kind-matchday .poster-versus > b {
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+
+/* Filas de clasificación: rejilla contenida y adaptable al número de equipos. */
+.poster-kind-standings .poster-content {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 14px 0 18px;
+}
+
+.poster-kind-standings .poster-content h1 {
+  max-height: none;
+  font-size: clamp(19px, 5vw, 28px);
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.poster-kind-standings .poster-kicker,
+.poster-kind-standings .poster-overline {
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+.standing-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.standing-row {
+  display: grid;
+  grid-template-columns: 22px 30px minmax(0, 1fr) 36px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 6px;
+  border: 1px solid #ffffff24;
+  border-radius: 6px;
+  background: #ffffff0a;
+  color: inherit;
+}
+
+.standing-row.without-crest {
+  grid-template-columns: 22px minmax(0, 1fr) 36px;
+}
+
+.standing-row > .crest-frame {
+  width: 30px;
+  height: 30px;
+}
+
+.standing-position {
+  color: var(--poster-primary);
+  font: 800 12px/1 Arial, sans-serif;
+  text-align: center;
+}
+
+.standing-club {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.standing-club strong {
+  min-width: 0;
+  font: 800 11px/1.15 Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.standing-club small {
+  display: block;
+  min-width: 0;
+  font: 700 8px/1.25 Arial, sans-serif;
+  opacity: 0.84;
+  overflow-wrap: anywhere;
+}
+
+.standing-points {
+  display: grid;
+  justify-items: center;
+  color: var(--poster-primary);
+  font: 800 14px/1 Arial, sans-serif;
+}
+
+.standing-points small {
+  margin-top: 3px;
+  font: 800 7px/1 Arial, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.standing-highlight {
+  border: 2px solid var(--poster-primary);
+  background: color-mix(in srgb, var(--poster-primary), transparent 86%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--poster-primary), transparent 70%);
+}
+
+.poster-minimal.poster-kind-standings .standing-row {
+  border-color: #171a1428;
+  background: #171a1408;
+}
+
+.poster-geometric.poster-kind-standings .standing-row {
+  border-color: color-mix(in srgb, var(--poster-secondary), transparent 72%);
+  background: color-mix(in srgb, var(--poster-secondary), transparent 91%);
+}
+
+@media (max-width: 520px) {
+  .poster-kind-standings .poster-content { gap: 8px; }
+  .standing-row { gap: 4px; padding: 4px; }
+  .standing-club small { font-size: 7px; }
+}
