@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Check, ChevronDown, Download, Eye, LoaderCircle, Palette, Save, Sparkles } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Download, Eye, LoaderCircle, Palette, Save, Sparkles, Upload } from 'lucide-react'
 import type { Team } from '../types'
 import type { Player } from '../types'
 import Poster from './Poster'
@@ -215,7 +215,7 @@ function LocationField({ value, onChange }: { value: 'home' | 'away'; onChange: 
   return <div className="field design-input"><span className="field-label">MI EQUIPO JUEGA COMO</span><div className="side-switch"><button type="button" className={value === 'home' ? 'selected' : ''} onClick={() => onChange('home')}>Local</button><button type="button" className={value === 'away' ? 'selected' : ''} onClick={() => onChange('away')}>Visitante</button></div></div>
 }
 function ImageField({ label, value, onSelect, onRemove }: { label: string; value: string; onSelect: (file?: File) => void; onRemove: () => void }) {
-  return <div className="field design-input"><span className="field-label">{label}</span><div className="image-field-row"><label className="image-file-button"><span>{value ? 'Cambiar imagen' : 'Subir imagen'}</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => { onSelect(event.target.files?.[0]); event.currentTarget.value = '' }}/></label><small>PNG, JPEG o WebP · máx. 2 MB</small>{value && <button type="button" className="image-remove" onClick={onRemove}>Quitar</button>}</div>{value && <img className="image-field-preview" src={value} alt={`Vista previa: ${label.toLowerCase()}`}/>}</div>
+  return <div className="field design-input"><span className="field-label">{label}</span><div className={`image-field-row ${value ? 'has-image' : ''}`}><label className="image-file-button"><Upload size={14}/><span>{value ? 'Cambiar imagen' : 'Subir imagen'}</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => { onSelect(event.target.files?.[0]); event.currentTarget.value = '' }}/></label><small>{value ? 'Imagen cargada' : 'PNG, JPEG o WebP · máx. 2 MB'}</small>{value && <button type="button" className="image-remove" onClick={onRemove}>Quitar</button>}</div>{value && <img className="image-field-preview" src={value} alt={`Vista previa: ${label.toLowerCase()}`}/>}</div>
 }
 function TwoFields({ children }: { children: React.ReactNode }) { return <div className="two-fields">{children}</div> }
 function MatchPicker({ label, value, matches, onChange }: { label: string; value: string; matches: LeagueMatch[]; onChange: (id: string) => void }) {
