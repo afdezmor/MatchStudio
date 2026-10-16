@@ -488,3 +488,1265 @@
 .saved-thumb .poster-kind-lineup .pitch-player .pitch-number {
   font-size: 4px;
 }
+
+/* Formato cuadrado 1:1 para Feed de Instagram, Twitter y Facebook */
+.poster-art.poster-ratio-square {
+  aspect-ratio: 1 / 1;
+  padding: 18px 18px 14px;
+}
+
+.poster-art.poster-ratio-square .poster-content {
+  padding: 10px 0;
+  gap: 7px;
+}
+
+.poster-art.poster-ratio-square .poster-content h1 {
+  font-size: clamp(20px, 6vw, 30px);
+  letter-spacing: -1.2px;
+  max-height: 2.2em;
+}
+
+.poster-art.poster-ratio-square .poster-versus {
+  padding: 8px 0;
+}
+
+.poster-art.poster-ratio-square .poster-team-badge-circle {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  min-height: 58px;
+  flex: 0 0 58px;
+}
+
+.poster-art.poster-ratio-square .poster-team-badge-circle .crest-frame {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+}
+
+.poster-art.poster-ratio-square .poster-pitch {
+  height: 180px;
+  margin: 2px;
+}
+
+.poster-art.poster-ratio-square .poster-mvp {
+  min-height: 150px;
+  padding: 10px;
+}
+
+.poster-art.poster-ratio-square .mvp-photo {
+  max-height: 100px;
+}
+
+.poster-art.poster-ratio-square .poster-roster {
+  max-height: 175px;
+  gap: 3px 6px;
+}
+
+.poster-art.poster-ratio-square .roster-player {
+  padding: 3px 4px;
+}
+
+.poster-art.poster-ratio-square .standing-list {
+  max-height: 195px;
+  gap: 3px;
+}
+
+.poster-art.poster-ratio-square .standing-row {
+  padding: 3px 6px;
+}
+
+/* Barra de patrocinador oficial */
+.poster-sponsor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px dashed currentColor;
+  margin-top: 4px;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+
+.poster-sponsor-bar small {
+  font: 700 6px 'Courier New', monospace;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+.poster-sponsor-bar img {
+  max-height: 20px;
+  max-width: 85px;
+  object-fit: contain;
+}
+
+.poster-sponsor-bar strong {
+  font: 800 8px Arial, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Fallback estilizado de MVP cuando no hay fotografía */
+.mvp-silhouette-card {
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--poster-primary), transparent 75%), color-mix(in srgb, var(--poster-accent), transparent 85%));
+  border: 1.5px solid color-mix(in srgb, var(--poster-primary), transparent 40%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.mvp-fallback-accent {
+  position: absolute;
+  inset: -15px;
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--poster-primary), transparent 55%), transparent 70%);
+}
+
+.mvp-fallback-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.mvp-fallback-shield {
+  color: var(--poster-primary);
+  opacity: 0.95;
+}
+
+.mvp-fallback-number {
+  font: 800 24px/1 Arial, sans-serif;
+  letter-spacing: -1px;
+  color: #fff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.85);
+}
+
+/* ========================================================
+   MATCHSTUDIO PRO · COLECCIÓN DE ESTILOS DE DISEÑO
+   ======================================================== */
+
+/* Capas ambientales de fondo */
+.poster-ambient-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* Etiquetas distintivas en cabecera */
+.poster-style-tag {
+  font: 700 7px 'Courier New', monospace;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-left: auto;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.editorial-tag {
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.cyber-tag {
+  color: var(--poster-accent);
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+.street-tag {
+  background: var(--poster-primary);
+  color: #111;
+  font-weight: 900;
+  transform: rotate(-1.5deg);
+}
+.retro-tag {
+  border: 1px dashed currentColor;
+  opacity: 0.85;
+}
+.elite-tag {
+  color: #f5d061;
+  border: 1px solid rgba(245, 208, 97, 0.45);
+  background: rgba(245, 208, 97, 0.09);
+}
+.ultras-tag {
+  background: #ff3344;
+  color: #fff;
+  font-weight: 900;
+}
+
+/* --------------------------------------------------------
+   1. ELITE / PRO FOOTBALL
+   -------------------------------------------------------- */
+.poster-elite {
+  --poster-ink: #f7f6f0;
+  color: var(--poster-ink);
+  background:
+    radial-gradient(ellipse at 50% 16%, color-mix(in srgb, var(--poster-primary), transparent 72%) 0%, transparent 60%),
+    linear-gradient(168deg, #13151e 0%, #08090d 55%, color-mix(in srgb, var(--poster-secondary), #000 65%) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.7);
+}
+.poster-elite::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+.poster-elite .poster-brand {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  padding-bottom: 12px;
+}
+.poster-elite .poster-kicker {
+  color: #f0cf65;
+  letter-spacing: 0.16em;
+  font-weight: 800;
+}
+.poster-elite .poster-content h1 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+.poster-elite .poster-versus {
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(212, 175, 55, 0.04);
+  padding: 16px 10px;
+}
+.poster-elite .poster-team-badge-circle {
+  border: 2px solid #d4af37 !important;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+  background: radial-gradient(circle, #1a1e28 0%, #090a0f 100%);
+}
+.poster-elite .poster-versus > b {
+  color: #f5d061;
+  font-size: 11px;
+}
+.poster-elite .poster-pitch {
+  background: radial-gradient(circle at 50% 50%, #0e2417 0%, #06110b 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+.poster-elite .pitch-player span {
+  border: 2px solid #d4af37;
+  background: #f5d061;
+  color: #0b0c10;
+  font-weight: 800;
+}
+.poster-elite .poster-score {
+  border-top: 1px solid rgba(212, 175, 55, 0.35);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(0, 0, 0, 0.35);
+}
+.poster-elite .poster-score > div > b {
+  color: #f5d061;
+  text-shadow: 0 0 25px rgba(245, 208, 97, 0.4);
+}
+.poster-elite .poster-mvp {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14) 0%, transparent 75%);
+}
+.poster-elite .mvp-name {
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+.poster-elite .mvp-number {
+  color: rgba(245, 208, 97, 0.16);
+}
+
+/* --------------------------------------------------------
+   2. CINEMATIC / DARK
+   -------------------------------------------------------- */
+.poster-cinematic {
+  background:
+    radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--poster-primary), transparent 75%) 0%, transparent 65%),
+    linear-gradient(155deg, #141720 0%, #090b10 50%, #050608 100%);
+}
+.poster-cinematic .poster-shape-one {
+  width: 320px;
+  height: 320px;
+  border: 1px solid color-mix(in srgb, var(--poster-primary), transparent 70%);
+  border-radius: 50%;
+  right: -140px;
+  top: 180px;
+  filter: blur(2px);
+}
+.poster-cinematic .poster-shape-two {
+  width: 220px;
+  height: 220px;
+  border: 28px solid color-mix(in srgb, var(--poster-accent), transparent 88%);
+  border-radius: 50%;
+  right: -100px;
+  top: 240px;
+}
+.poster-cinematic .poster-content h1 {
+  text-shadow: 0 4px 24px rgba(0,0,0,0.9);
+}
+
+/* --------------------------------------------------------
+   3. MINIMAL / PREMIUM
+   -------------------------------------------------------- */
+.poster-minimal {
+  --poster-ink: #14171a;
+  color: var(--poster-ink);
+  background: #f7f6f2;
+  border: 1px solid #e5e3dc;
+}
+.poster-minimal .poster-brand {
+  border-bottom: 1px solid #14171a22;
+}
+.poster-minimal .poster-content h1 {
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: #14171a;
+}
+.poster-minimal .poster-versus {
+  border-top: 1px solid #14171a18;
+  border-bottom: 1px solid #14171a18;
+}
+.poster-minimal .poster-team-badge-circle {
+  border: 1px solid #14171a24;
+  background: #fff;
+}
+.poster-minimal .poster-pitch {
+  background: #edebe4;
+  border: 1px solid #14171a22;
+  color: #14171a;
+}
+.poster-minimal .pitch-player span {
+  background: #14171a;
+  color: #fff;
+  border: 2px solid #fff;
+}
+.poster-minimal .poster-score > div > b {
+  color: #14171a;
+}
+.poster-minimal .poster-mvp {
+  border: 1px solid #14171a20;
+  background: #fff;
+}
+.poster-minimal .mvp-number {
+  color: #14171a14;
+}
+
+/* --------------------------------------------------------
+   4. STREET / URBAN
+   -------------------------------------------------------- */
+.poster-street {
+  --poster-ink: #ffffff;
+  color: var(--poster-ink);
+  background:
+    repeating-linear-gradient(45deg, #15171e 0px, #15171e 10px, #101217 10px, #101217 20px);
+  border: 2px solid var(--poster-primary);
+}
+.poster-street::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: repeating-linear-gradient(45deg, var(--poster-primary) 0px, var(--poster-primary) 8px, #111 8px, #111 16px);
+  z-index: 2;
+}
+.poster-street .poster-content h1 {
+  font-family: Impact, Arial Black, sans-serif;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 2px 2px 0px var(--poster-primary), 4px 4px 0px #000;
+  transform: rotate(-1deg);
+}
+.poster-street .poster-versus {
+  border: 2px dashed var(--poster-primary);
+  background: rgba(0, 0, 0, 0.5);
+  transform: skewX(-2deg);
+}
+.poster-street .poster-team-badge-circle {
+  border-radius: 8px;
+  border: 2px solid var(--poster-primary);
+  background: #000;
+}
+.poster-street .poster-versus > b {
+  background: var(--poster-primary);
+  color: #111;
+  padding: 3px 7px;
+  font-weight: 900;
+  transform: skewX(6deg);
+  border-radius: 3px;
+}
+.poster-street .poster-pitch {
+  background: #111216;
+  border: 2px solid var(--poster-primary);
+  border-radius: 4px;
+}
+.poster-street .pitch-player span {
+  border-radius: 4px;
+  background: var(--poster-primary);
+  color: #000;
+  font-weight: 900;
+}
+.poster-street .poster-score > div > b {
+  font-family: Impact, Arial Black, sans-serif;
+  letter-spacing: -1px;
+  text-shadow: 2px 2px 0 var(--poster-secondary);
+}
+.poster-street .poster-mvp {
+  border: 2px solid var(--poster-primary);
+  background: rgba(0,0,0,0.55);
+}
+.poster-street .mvp-photo {
+  filter: drop-shadow(4px 4px 0px var(--poster-primary));
+}
+
+/* --------------------------------------------------------
+   5. EDITORIAL / MAGAZINE
+   -------------------------------------------------------- */
+.poster-editorial {
+  --poster-ink: #f0eee6;
+  color: var(--poster-ink);
+  background:
+    radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--poster-secondary), transparent 85%), transparent 60%),
+    linear-gradient(165deg, #101217 0%, #090a0e 100%);
+  border: 1px solid #ffffff1a;
+}
+.poster-editorial .poster-brand {
+  border-bottom: 2px solid #ffffff33;
+  font-family: Georgia, serif;
+}
+.poster-editorial .poster-kicker {
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  color: var(--poster-primary);
+  font-size: 9px;
+}
+.poster-editorial .poster-content h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 0.95;
+  text-transform: none;
+}
+.poster-editorial .poster-versus {
+  border-top: 1px solid #ffffff22;
+  border-bottom: 1px solid #ffffff22;
+  padding: 16px 0;
+}
+.poster-editorial .poster-team-badge-circle {
+  border: 1px solid #ffffff33;
+  background: rgba(255, 255, 255, 0.04);
+}
+.poster-editorial .poster-versus > b {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 14px;
+}
+.poster-editorial .poster-pitch {
+  background: #0b0d12;
+  border: 1px solid #ffffff24;
+}
+.poster-editorial .standing-row {
+  border-radius: 0;
+  border-left: 2px solid var(--poster-primary);
+  border-bottom: 1px solid #ffffff15;
+}
+
+/* --------------------------------------------------------
+   6. FUTURISTIC / DIGITAL
+   -------------------------------------------------------- */
+.poster-futuristic {
+  --poster-ink: #e0f2fe;
+  color: var(--poster-ink);
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--poster-accent), transparent 82%) 0%, transparent 60%),
+    linear-gradient(170deg, #070a12 0%, #040508 100%);
+  border: 1px solid color-mix(in srgb, var(--poster-accent), transparent 60%);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--poster-accent), transparent 85%);
+}
+.poster-futuristic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+  z-index: 0;
+}
+.poster-futuristic .poster-brand {
+  border-bottom: 1px solid color-mix(in srgb, var(--poster-accent), transparent 50%);
+  font-family: 'Courier New', monospace;
+}
+.poster-futuristic .poster-content h1 {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  letter-spacing: -1px;
+  text-shadow: 0 0 16px color-mix(in srgb, var(--poster-accent), transparent 40%);
+}
+.poster-futuristic .poster-team-badge-circle {
+  border: 2px solid var(--poster-accent);
+  box-shadow: 0 0 15px color-mix(in srgb, var(--poster-accent), transparent 60%);
+  background: #050811;
+}
+.poster-futuristic .poster-versus > b {
+  color: var(--poster-accent);
+  text-shadow: 0 0 8px var(--poster-accent);
+}
+.poster-futuristic .poster-pitch {
+  background: #040710;
+  border: 1px solid var(--poster-accent);
+  box-shadow: inset 0 0 20px color-mix(in srgb, var(--poster-accent), transparent 80%);
+}
+.poster-futuristic .pitch-player span {
+  background: var(--poster-accent);
+  color: #03060c;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px var(--poster-accent);
+}
+.poster-futuristic .poster-score > div > b {
+  font-family: 'Courier New', monospace;
+  color: var(--poster-accent);
+  text-shadow: 0 0 20px var(--poster-accent);
+}
+
+/* --------------------------------------------------------
+   7. ULTRAS / MATCHDAY
+   -------------------------------------------------------- */
+.poster-ultras {
+  --poster-ink: #ffffff;
+  color: var(--poster-ink);
+  background:
+    radial-gradient(circle at 50% 10%, rgba(255, 60, 40, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--poster-primary), transparent 75%) 0%, transparent 60%),
+    linear-gradient(160deg, #161214 0%, #0c0a0c 60%, #050405 100%);
+  border: 2px solid #ff3344;
+}
+.poster-ultras .poster-brand {
+  border-bottom: 2px solid #ff3344;
+}
+.poster-ultras .poster-content h1 {
+  font-family: Impact, Arial Black, sans-serif;
+  font-size: clamp(34px, 11vw, 54px);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 4px 15px rgba(255, 50, 50, 0.5);
+}
+.poster-ultras .poster-versus {
+  border-top: 2px solid #ff3344;
+  border-bottom: 2px solid #ff3344;
+  background: rgba(255, 51, 68, 0.08);
+}
+.poster-ultras .poster-team-badge-circle {
+  border: 2px solid #ff3344;
+  background: #000;
+}
+.poster-ultras .poster-versus > b {
+  font-size: 16px;
+  font-family: Impact, sans-serif;
+  color: #ff3344;
+  text-shadow: 0 0 12px #ff3344;
+}
+.poster-ultras .poster-score > div > b {
+  font-family: Impact, sans-serif;
+  color: #fff;
+  text-shadow: 0 0 20px #ff3344;
+}
+
+/* --------------------------------------------------------
+   8. BOLD / TYPOGRAPHIC
+   -------------------------------------------------------- */
+.poster-bold {
+  --poster-ink: #ffffff;
+  color: var(--poster-ink);
+  background: linear-gradient(145deg, #11141c 0%, #090a0f 65%, color-mix(in srgb, var(--poster-primary), #000 65%) 100%);
+  border: 1px solid #ffffff20;
+}
+.poster-bold .poster-content h1 {
+  font-family: Arial Black, Impact, sans-serif;
+  font-size: clamp(36px, 11vw, 54px);
+  line-height: 0.88;
+  letter-spacing: -3px;
+  text-transform: uppercase;
+  color: var(--poster-primary);
+}
+.poster-bold .poster-versus {
+  border-top: 3px solid var(--poster-primary);
+  border-bottom: 3px solid var(--poster-primary);
+  padding: 18px 0;
+}
+.poster-bold .poster-team-badge-name {
+  font-size: 14px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.5px;
+}
+.poster-bold .poster-score > div > b {
+  font-family: Arial Black, sans-serif;
+  font-size: clamp(52px, 15vw, 75px) !important;
+  letter-spacing: -4px;
+  color: var(--poster-primary);
+}
+.poster-bold .mvp-number {
+  font-family: Arial Black, sans-serif;
+  font-size: clamp(100px, 30vw, 150px);
+  color: var(--poster-primary);
+  opacity: 0.25;
+}
+
+/* --------------------------------------------------------
+   9. RETRO / VINTAGE
+   -------------------------------------------------------- */
+.poster-retro {
+  --poster-ink: #1f242d;
+  color: var(--poster-ink);
+  background: #f2eee3;
+  border: 3px double #1f242d;
+  box-shadow: inset 0 0 30px rgba(160, 140, 110, 0.3);
+}
+.poster-retro::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #1f242d44;
+  pointer-events: none;
+  z-index: 1;
+}
+.poster-retro .poster-brand {
+  border-bottom: 2px solid #1f242d;
+  font-family: 'Trebuchet MS', Georgia, serif;
+}
+.poster-retro .poster-content h1 {
+  font-family: 'Trebuchet MS', Georgia, serif;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  color: #1f242d;
+  text-transform: uppercase;
+}
+.poster-retro .poster-versus {
+  border-top: 2px solid #1f242d;
+  border-bottom: 2px solid #1f242d;
+  background: rgba(31, 36, 45, 0.04);
+}
+.poster-retro .poster-team-badge-circle {
+  border: 2px solid #1f242d;
+  background: #fff;
+  border-radius: 50%;
+}
+.poster-retro .poster-versus > b {
+  font-family: Georgia, serif;
+  color: #1f242d;
+  font-weight: 900;
+}
+.poster-retro .poster-pitch {
+  background: #dfd8c7;
+  border: 2px solid #1f242d;
+  color: #1f242d;
+}
+.poster-retro .pitch-player span {
+  background: #1f242d;
+  color: #f2eee3;
+  border: 2px solid #f2eee3;
+}
+.poster-retro .poster-score > div > b {
+  font-family: 'Trebuchet MS', serif;
+  color: #1f242d;
+}
+
+/* --------------------------------------------------------
+   10. IMMERSIVE / PLAYER FOCUS
+   -------------------------------------------------------- */
+.poster-immersive {
+  --poster-ink: #ffffff;
+  color: var(--poster-ink);
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--poster-primary), transparent 60%) 0%, transparent 68%),
+    radial-gradient(circle at 50% 85%, color-mix(in srgb, var(--poster-accent), transparent 75%) 0%, transparent 70%),
+    linear-gradient(160deg, #10131c 0%, #07080d 65%, #040507 100%);
+  border: 1px solid color-mix(in srgb, var(--poster-primary), transparent 50%);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.85);
+}
+.poster-immersive .poster-content h1 {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-shadow: 0 0 20px color-mix(in srgb, var(--poster-primary), transparent 50%);
+}
+.poster-immersive .poster-team-badge-circle {
+  border: 2px solid var(--poster-primary);
+  box-shadow: 0 0 25px color-mix(in srgb, var(--poster-primary), transparent 45%);
+}
+.poster-immersive .poster-mvp {
+  border: 1px solid color-mix(in srgb, var(--poster-primary), transparent 40%);
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--poster-primary), transparent 75%) 0%, transparent 70%);
+  box-shadow: 0 0 35px color-mix(in srgb, var(--poster-primary), transparent 80%);
+}
+.poster-immersive .mvp-photo {
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.85));
+}
+.poster-immersive .mvp-name {
+  font-size: 26px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+}
+
+.poster-content {
+  min-width: 0;
+}
+
+.poster-content-inner {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  min-width: 0;
+  transform: scale(var(--poster-content-scale, 1));
+  transform-origin: top center;
+}
+
+.poster-content h1 {
+  width: 100%;
+  max-height: none;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.poster-brand {
+  min-width: 0;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 4px 7px;
+}
+
+.poster-brand > span,
+.poster-brand > small,
+.poster-brand > b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.poster-style-tag {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.poster-overline,
+.poster-kicker,
+.poster-match-line {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.poster-kind-callup .poster-content h1,
+.poster-kind-standings .poster-content h1 {
+  white-space: normal;
+}
+
+.poster-kind-callup .poster-roster {
+  max-height: none;
+  overflow: visible;
+  align-content: start;
+}
+
+.poster-kind-callup .poster-roster.dense {
+  gap: 3px 5px;
+}
+
+.poster-kind-callup .poster-roster.dense .roster-portrait {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+}
+
+.poster-kind-callup .poster-roster.dense .roster-name strong {
+  font-size: 8px;
+}
+
+.poster-roster .roster-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.poster-roster .roster-name strong,
+.poster-roster .roster-name small {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.poster-kind-matchday .poster-versus .poster-team-badge-circle .crest-frame > img {
+  object-fit: contain;
+}
+
+.poster-kind-result .poster-score > div {
+  min-width: 0;
+}
+
+.poster-kind-result .poster-score > div > span {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.poster-kind-lineup .pitch-player {
+  min-width: 0;
+}
+
+.poster-kind-lineup .pitch-player > b {
+  max-width: 92px;
+  font-size: 7px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.poster-kind-mvp .mvp-name,
+.poster-kind-mvp .mvp-stats {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+.poster-footer {
+  min-width: 0;
+  flex-wrap: wrap;
+  line-height: 1.25;
+}
+
+.poster-footer span {
+  min-width: 0;
+  max-width: 45%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.poster-footer > b {
+  max-width: 45%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+article.poster-art .poster-footer span {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+article.poster-art .poster-footer > b {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.poster-message,
+.poster-scorers,
+.poster-sponsor-bar {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.poster-sponsor-bar strong {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.poster-sponsor-bar img {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster {
+  max-height: none;
+  overflow: visible;
+}
+
+article.poster-art.poster-kind-callup .roster-player > .roster-name {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+article.poster-art.poster-kind-callup .roster-name strong,
+article.poster-art.poster-kind-callup .roster-name small {
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .poster-mvp {
+  min-height: 0;
+  padding: 8px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-photo {
+  width: min(100%, 112px);
+  height: 78px;
+  margin-bottom: 6px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-silhouette-card {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 6px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-list {
+  max-height: none;
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+article.poster-art.poster-ratio-square[class*="poster-kind-"] .poster-content {
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.poster-art.poster-ratio-square .poster-content-inner {
+  gap: 6px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-matchday .poster-versus {
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.poster-art.poster-ratio-square.poster-kind-matchday .poster-team-badge-circle {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  flex-basis: 48px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-matchday .poster-team-badge-circle .crest-frame {
+  width: 48px;
+  height: 48px;
+  flex-basis: 48px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-matchday .poster-team-badge-name {
+  font-size: 10px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-player {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 2px;
+  text-align: center;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-portrait {
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-name strong {
+  font-size: 6px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-name small {
+  font-size: 5px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-roles {
+  justify-content: center;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .poster-pitch {
+  height: 106px;
+  flex: 0 0 106px;
+  margin: 1px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player {
+  width: 56px;
+  max-width: 56px;
+  gap: 1px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player .pitch-avatar {
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player > b {
+  max-width: 56px;
+  font-size: 5.5px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player .pitch-number {
+  max-width: 56px;
+  font-size: 4.5px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-0,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-1,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-2,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-3,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-4 {
+  top: 30%;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-0 { left: 10%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-1 { left: 30%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-2 { left: 50%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-3 { left: 70%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-4 { left: 90%; }
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-5,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-6,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-7,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-8,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-9 {
+  top: 70%;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-5 { left: 10%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-6 { left: 30%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-7 { left: 50%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-8 { left: 70%; }
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-9 { left: 90%; }
+
+.poster-art.poster-ratio-square.poster-kind-result .poster-score {
+  gap: 6px;
+  padding: 8px 0;
+}
+
+.poster-art.poster-ratio-square.poster-kind-result .poster-score > div {
+  gap: 4px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-result .poster-score > div > b {
+  font-size: 38px;
+  letter-spacing: -2px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-result .poster-score > div > .crest-frame {
+  width: 48px;
+  height: 48px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-stats {
+  margin-top: 6px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .poster-content {
+  gap: 4px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-list {
+  gap: 2px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .poster-overline,
+.poster-art.poster-ratio-square.poster-kind-standings .poster-kicker {
+  font-size: 6.5px;
+  line-height: 1.1;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-row {
+  grid-template-columns: 18px 22px minmax(0, 1fr) 27px;
+  gap: 3px;
+  padding: 2px 3px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-row.without-crest {
+  grid-template-columns: 18px minmax(0, 1fr) 27px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-row > .crest-frame {
+  width: 14px;
+  height: 14px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-club strong {
+  font-size: 7px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-club small {
+  font-size: 5px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-position {
+  font-size: 8px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-points {
+  font-size: 8px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-points small {
+  font-size: 5px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-overline,
+.poster-art.poster-ratio-square.poster-kind-callup .poster-kicker {
+  font-size: 6.5px;
+  line-height: 1.1;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .callup-match-line {
+  gap: 3px;
+  font-size: 7px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .callup-match-line span {
+  max-width: 46%;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-player {
+  gap: 1px;
+  padding: 1px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-portrait {
+  width: 14px;
+  height: 14px;
+  flex-basis: 14px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-name strong {
+  font-size: 5px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-callup .poster-roster.dense .roster-name small {
+  font-size: 4.5px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .poster-overline,
+.poster-art.poster-ratio-square.poster-kind-mvp .poster-kicker {
+  font-size: 6.5px;
+  line-height: 1.1;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-name {
+  font-size: 14px;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-stats.has-stats {
+  font-size: 7px;
+  line-height: 1.2;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-matchup {
+  gap: 4px;
+  padding: 4px 2px;
+  font-size: 8px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-mvp .mvp-matchup > b {
+  width: 20px;
+  height: 20px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-standings .standing-row {
+  min-height: 16px;
+}
+
+.poster-art.poster-kind-lineup .pitch-player {
+  width: 72px;
+  max-width: 72px;
+  gap: 1px;
+}
+
+.poster-art.poster-kind-lineup .pitch-player > b,
+.poster-art.poster-kind-lineup .pitch-player .pitch-number {
+  max-width: 72px;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.poster-art.poster-kind-lineup .pitch-player > b {
+  font-size: 6px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-kind-lineup .pitch-player .pitch-number {
+  font-size: 5px;
+  line-height: 1.05;
+}
+
+.poster-art.poster-kind-lineup .pitch-player-0 { left: 50%; top: 92%; }
+.poster-art.poster-kind-lineup .pitch-player-1 { left: 12%; top: 68%; }
+.poster-art.poster-kind-lineup .pitch-player-2 { left: 37%; top: 68%; }
+.poster-art.poster-kind-lineup .pitch-player-3 { left: 63%; top: 68%; }
+.poster-art.poster-kind-lineup .pitch-player-4 { left: 88%; top: 68%; }
+.poster-art.poster-kind-lineup .pitch-player-5 { left: 20%; top: 43%; }
+.poster-art.poster-kind-lineup .pitch-player-6 { left: 50%; top: 43%; }
+.poster-art.poster-kind-lineup .pitch-player-7 { left: 80%; top: 43%; }
+.poster-art.poster-kind-lineup .pitch-player-8 { left: 36%; top: 18%; }
+.poster-art.poster-kind-lineup .pitch-player-9 { left: 64%; top: 18%; }
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player {
+  width: 56px;
+  max-width: 56px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player > b {
+  font-size: 5px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player .pitch-number {
+  font-size: 4px;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-0,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-1,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-2,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-3,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-4 {
+  top: 28%;
+}
+
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-5,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-6,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-7,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-8,
+.poster-art.poster-ratio-square.poster-kind-lineup .pitch-player-9 {
+  top: 72%;
+}

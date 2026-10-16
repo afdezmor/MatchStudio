@@ -39,16 +39,47 @@ function SavedCard({ design, onEdit, onDuplicate, onDelete, onRename, onDownload
   const [busy, setBusy] = useState(false)
   const [renaming, setRenaming] = useState(false)
   const [name, setName] = useState(design.name)
+
+  const ratio = design.fields.aspectRatio || design.aspectRatio || 'stories'
+
   async function download() {
     if (!posterRef.current) return
     setBusy(true)
-    try { await downloadPoster(posterRef.current, design.name); onDownload('PNG descargado en 1080 × 1920 píxeles.') }
-    catch (error) { onDownload(error instanceof Error ? error.message : 'No se pudo exportar el PNG.') }
-    finally { setBusy(false) }
+    try {
+      const { width, height } = await downloadPoster(posterRef.current, design.name, ratio)
+      onDownload(`PNG descargado con éxito (${width} × ${height} px).`)
+    } catch (error) {
+      onDownload(error instanceof Error ? error.message : 'No se pudo exportar el PNG.')
+    } finally {
+      setBusy(false)
+    }
   }
+
   const date = new Date(design.updatedAt).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
   const team: Team = design.teamSnapshot
-  return <article className="saved-card panel"><button className="saved-thumb" onClick={onEdit} aria-label={`Editar ${design.name}`}><Poster ref={posterRef} kind={design.kind} template={design.template} fields={design.fields} team={team}/></button><div className="saved-meta"><div className="saved-tags"><span>{kindLabels[design.kind]}</span><i>·</i><span>{templateLabels[design.template]}</span></div><strong>{design.name}</strong></div><div className="saved-actions"><button onClick={onEdit}><Edit3 size={14}/> Editar</button><button onClick={() => setRenaming(true)}>Renombrar</button><button onClick={onDuplicate}><Copy size={14}/> Duplicar</button><button disabled={busy} onClick={download}><Download size={14}/>{busy ? 'Exportando…' : 'PNG'}</button><button className="delete-action" onClick={onDelete}><Trash2 size={14}/></button></div><span className="saved-date">Actualizado el {date}</span>
+
+  return <article className="saved-card panel">
+    <button className={`saved-thumb ${ratio === 'square' ? 'thumb-square' : ''}`} onClick={onEdit} aria-label={`Editar ${design.name}`}>
+      <Poster ref={posterRef} kind={design.kind} template={design.template} fields={design.fields} team={team}/>
+    </button>
+    <div className="saved-meta">
+      <div className="saved-tags">
+        <span>{kindLabels[design.kind]}</span>
+        <i>·</i>
+        <span>{templateLabels[design.template]}</span>
+        <i>·</i>
+        <span className="ratio-tag">{ratio === 'square' ? '1:1' : '9:16'}</span>
+      </div>
+      <strong>{design.name}</strong>
+    </div>
+    <div className="saved-actions">
+      <button onClick={onEdit}><Edit3 size={14}/> Editar</button>
+      <button onClick={() => setRenaming(true)}>Renombrar</button>
+      <button onClick={onDuplicate}><Copy size={14}/> Duplicar</button>
+      <button disabled={busy} onClick={download}><Download size={14}/>{busy ? 'Exportando…' : 'PNG'}</button>
+      <button className="delete-action" onClick={onDelete}><Trash2 size={14}/></button>
+    </div>
+    <span className="saved-date">Actualizado el {date}</span>
     {renaming && <div className="rename-overlay"><label>Nuevo nombre<input autoFocus value={name} maxLength={60} onChange={(event) => setName(event.target.value)}/></label><button className="button-quiet" onClick={() => setRenaming(false)}>Cancelar</button><button className="button-primary" onClick={() => { onRename(name); setRenaming(false) }}>Guardar</button></div>}
   </article>
 }

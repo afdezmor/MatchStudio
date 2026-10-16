@@ -14,5 +14,5 @@ export function readDesigns(teamId?: string): SavedDesign[] {
 
 export function writeDesigns(designs: SavedDesign[]): void {
   localStorage.setItem(KEY, JSON.stringify(designs))
+  window.dispatchEvent(new Event('matchstudio:data-changed'))
 }
-

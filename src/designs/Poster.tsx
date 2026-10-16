@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react'
+import { forwardRef, useLayoutEffect, useRef, useState } from 'react'
 import { Shield } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import type { DesignFields, DesignKind, TemplateStyle } from './model'
@@ -30,7 +30,7 @@ function LineupAvatar({
   number,
   showPhoto
 }: {
-  photo: string
+  photo?: string
   number: number
   showPhoto: boolean
 }) {
@@ -40,7 +40,7 @@ function LineupAvatar({
   return (
     <span className={`pitch-avatar ${hasPhoto ? 'has-photo' : ''}`}>
       {hasPhoto ? (
-        <img src={photo} alt="" onError={() => setFailedPhoto(photo)} />
+        <img src={photo} alt="" onError={() => setFailedPhoto(photo || '')} />
       ) : (
         <b aria-hidden="true">{number || '•'}</b>
       )}
@@ -58,10 +58,118 @@ function TeamMatchup({ club, opponent }: { club: string; opponent: string }) {
   )
 }
 
+function PosterHeading({
+  children,
+  template,
+  aspectRatio
+}: {
+  children: string
+  template: TemplateStyle
+  aspectRatio: string
+}) {
+  const ref = useRef<HTMLHeadingElement>(null)
+
+  useLayoutEffect(() => {
+    const heading = ref.current
+    if (!heading) return
+
+    const fit = () => {
+      heading.style.fontSize = ''
+      heading.style.lineHeight = ''
+      if (!heading.clientWidth) return
+
+      const styles = getComputedStyle(heading)
+      const baseSize = Number.parseFloat(styles.fontSize)
+      if (!Number.isFinite(baseSize) || baseSize <= 0) return
+
+      const fits = (fontSize: number) => {
+        heading.style.lineHeight = ''
+        heading.style.fontSize = `${fontSize}px`
+        const headingStyles = getComputedStyle(heading)
+        const lineHeight =
+          Number.parseFloat(headingStyles.lineHeight) || fontSize
+        const lineCount = new Set(
+          [...heading.querySelectorAll<HTMLElement>('.poster-heading-word')].map(
+            (word) => word.offsetTop
+          )
+        ).size
+        const fittedLineHeight =
+          lineCount > 1 ? Math.max(lineHeight, fontSize * 1.12) : lineHeight
+        if (lineCount > 1) {
+          heading.style.lineHeight = `${fittedLineHeight}px`
+        }
+
+        return (
+          heading.scrollWidth <= heading.clientWidth + 1 &&
+          heading.scrollHeight <= fittedLineHeight * 3 + 2
+        )
+      }
+
+      if (fits(baseSize)) return
+
+      let min = Math.min(1, baseSize)
+      let max = baseSize
+      if (!fits(min)) {
+        heading.style.fontSize = `${min}px`
+        return
+      }
+
+      for (let i = 0; i < 12; i += 1) {
+        const candidate = (min + max) / 2
+        if (fits(candidate)) min = candidate
+        else max = candidate
+      }
+      fits(min)
+    }
+
+    fit()
+    const observer = new ResizeObserver(fit)
+    if (heading.parentElement) observer.observe(heading.parentElement)
+    let cancelled = false
+    void document.fonts.ready.then(() => {
+      if (!cancelled) fit()
+    })
+
+    return () => {
+      cancelled = true
+      observer.disconnect()
+    }
+  }, [children, template, aspectRatio])
+
+  return (
+    <h1
+      ref={ref}
+      style={{
+        maxHeight: 'none',
+        overflowWrap: 'normal',
+        wordBreak: 'normal',
+        hyphens: 'none',
+        textWrap: 'balance',
+        whiteSpace: 'normal'
+      }}
+    >
+      {children.split(/(\s+)/).map((part, index) =>
+        /^\s+$/.test(part) ? (
+          part
+        ) : (
+          <span
+            className="poster-heading-word"
+            style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
+            key={`${index}-${part}`}
+          >
+            {part}
+          </span>
+        )
+      )}
+    </h1>
+  )
+}
+
 const Poster = forwardRef<HTMLElement, Props>(function Poster(
   { kind, template, fields, team, standings = [], onPlayerPosition },
   ref
 ) {
+  const contentRef = useRef<HTMLDivElement>(null)
   const squad = fields.players
     .split('\n')
     .map((line) => line.trim())
@@ -121,15 +229,73 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
     (standing) => Number(standing.equipo_id) === selectedTeamId
   )?.equipo_imagen
   const ownTeamCrest = team.crest || imageUrl(apiTeamCrest)
+  const teamBadgeSize = fields.aspectRatio === 'square' ? 48 : 84
+  const scoreCrestSize = fields.aspectRatio === 'square' ? 48 : 86
+  const standingCrestSize = fields.aspectRatio === 'square' ? 14 : 30
+
+  useLayoutEffect(() => {
+    const content = contentRef.current
+    if (!content) return
+    const container = content.parentElement
+    if (!container) return
+
+    const fit = () => {
+      content.style.setProperty('--poster-content-scale', '1')
+      content.style.marginTop = ''
+      container.style.justifyContent = ''
+      const bounds = container.getBoundingClientRect()
+      const containerStyles = getComputedStyle(container)
+      const availableHeight =
+        container.clientHeight -
+        Number.parseFloat(containerStyles.paddingTop) -
+        Number.parseFloat(containerStyles.paddingBottom)
+      const elements = [...content.querySelectorAll('*')].filter(
+        (element) =>
+          getComputedStyle(element).display !== 'none' &&
+          element.getBoundingClientRect().width > 0 &&
+          element.getBoundingClientRect().height > 0
+      )
+      if (!elements.length || !bounds.height || !bounds.width) return
+
+      const rects = [content.getBoundingClientRect(), ...elements.map((element) => element.getBoundingClientRect())]
+      const contentHeight =
+        Math.max(...rects.map((rect) => rect.bottom)) -
+        Math.min(...rects.map((rect) => rect.top))
+      const contentWidth =
+        Math.max(...rects.map((rect) => rect.right)) -
+        Math.min(...rects.map((rect) => rect.left))
+      const scale = Math.min(
+        1,
+        (availableHeight * 0.96) / contentHeight,
+        (container.clientWidth * 0.98) / contentWidth
+      )
+
+      content.style.setProperty('--poster-content-scale', String(scale))
+      if (scale < 1) {
+        container.style.justifyContent = 'flex-start'
+        content.style.marginTop = `${Math.max(0, (availableHeight - contentHeight * scale) / 2)}px`
+      }
+    }
+
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(content)
+
+    return () => observer.disconnect()
+  }, [kind, template, fields, standingRows])
 
   return (
     <article
       ref={ref}
-      className={`poster-art poster-${template} poster-kind-${kind}`}
+      className={`poster-art poster-${template} poster-kind-${kind} poster-ratio-${fields.aspectRatio || 'stories'}`}
       style={colors}
     >
-      <div className="poster-shape poster-shape-one" />
-      <div className="poster-shape poster-shape-two" />
+      <div className="poster-ambient-layer" aria-hidden="true">
+        <div className="poster-shape poster-shape-one" />
+        <div className="poster-shape poster-shape-two" />
+        <div className="poster-shape poster-shape-three" />
+        <div className="poster-texture-overlay" />
+      </div>
 
       <header className="poster-brand">
         <div className="poster-crest">
@@ -148,13 +314,21 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
         </div>
         <span>{club}</span>
         <i>·</i>
-        <small>FUTSAL CLUB</small>
-        <b>MS / 01</b>
+        <small>{fields.badgeText || (team.sport ? String(team.sport).toUpperCase() : 'CLUB')}</small>
+        <b>{fields.categoryText || team.category || 'OFICIAL'}</b>
+
+        {template === 'editorial' && <span className="poster-style-tag editorial-tag">EDICIÓN OFICIAL · MATCH MAGAZINE</span>}
+        {template === 'futuristic' && <span className="poster-style-tag cyber-tag">[SYS.MATCH:LIVE // HUD-v2]</span>}
+        {template === 'street' && <span className="poster-style-tag street-tag">OFFICIAL FIXTURE / URBAN ISSUE</span>}
+        {template === 'retro' && <span className="poster-style-tag retro-tag">★ ARCHIVO DEPORTIVO ★</span>}
+        {template === 'elite' && <span className="poster-style-tag elite-tag">★ PRO DIVISION ★</span>}
+        {template === 'ultras' && <span className="poster-style-tag ultras-tag">DIA DE PARTIDO · ESTADIO</span>}
       </header>
 
       <main className="poster-content">
+        <div className="poster-content-inner" ref={contentRef}>
         <span className="poster-overline">
-          {fields.competition || 'TEMPORADA 26 / 27'}
+          {fields.competition || team.season || 'COMPETICIÓN'}
           {fields.round ? ` · ${fields.round}` : ''}
         </span>
 
@@ -166,17 +340,9 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                 : 'PRÓXIMO PARTIDO · VISITANTE'}
             </span>
 
-            <h1>
-              {title === 'MATCHDAY' ? (
-                <>
-                  MATCH
-                  <br />
-                  DAY
-                </>
-              ) : (
-                title
-              )}
-            </h1>
+            <PosterHeading template={template} aspectRatio={fields.aspectRatio || 'stories'}>
+              {title}
+            </PosterHeading>
 
             <div className="poster-versus">
               <TeamBadge
@@ -197,6 +363,8 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                     ? selectedTeamId
                     : fields.opponentAfadeTeamId ?? undefined
                 }
+                template={template}
+                size={teamBadgeSize}
               />
 
               <b>VS</b>
@@ -219,6 +387,8 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                     ? selectedTeamId
                     : fields.opponentAfadeTeamId ?? undefined
                 }
+                template={template}
+                size={teamBadgeSize}
               />
             </div>
           </>
@@ -227,7 +397,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
         {kind === 'callup' && (
           <>
             <span className="poster-kicker">CONVOCATORIA</span>
-            <h1>{title}</h1>
+            <PosterHeading template={template} aspectRatio={fields.aspectRatio || 'stories'}>{title}</PosterHeading>
 
             <div className="poster-match-line callup-match-line">
               <span>{club}</span>
@@ -271,7 +441,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
         {kind === 'lineup' && (
           <>
             <span className="poster-kicker">QUINTETO INICIAL</span>
-            <h1>{title}</h1>
+            <PosterHeading template={template} aspectRatio={fields.aspectRatio || 'stories'}>{title}</PosterHeading>
 
             <TeamMatchup club={club} opponent={fields.opponent} />
 
@@ -368,7 +538,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
         {kind === 'result' && (
           <>
             <span className="poster-kicker">RESULTADO FINAL</span>
-            <h1>{title}</h1>
+            <PosterHeading template={template} aspectRatio={fields.aspectRatio || 'stories'}>{title}</PosterHeading>
 
             <div className="poster-score">
               <div>
@@ -384,7 +554,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={team.crest}
                       teamId={selectedTeamId}
                       alt="Escudo local"
-                      size={86}
+                      size={scoreCrestSize}
                     />
                   )}
 
@@ -394,7 +564,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={fields.opponentCrest}
                       teamId={fields.opponentAfadeTeamId ?? undefined}
                       alt="Escudo local"
-                      size={86}
+                      size={scoreCrestSize}
                     />
                   )}
 
@@ -416,7 +586,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={team.crest}
                       teamId={selectedTeamId}
                       alt="Escudo visitante"
-                      size={86}
+                      size={scoreCrestSize}
                     />
                   )}
 
@@ -426,7 +596,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={fields.opponentCrest}
                       teamId={fields.opponentAfadeTeamId ?? undefined}
                       alt="Escudo visitante"
-                      size={86}
+                      size={scoreCrestSize}
                     />
                   )}
 
@@ -455,7 +625,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
               {fields.competition.replace(/^Grupo\s*/i, '') || '—'}
             </span>
 
-            <h1>{title}</h1>
+            <PosterHeading template={template} aspectRatio={fields.aspectRatio || 'stories'}>{title}</PosterHeading>
 
             <div className="standing-list">
               {standingRows.map((row) => (
@@ -476,7 +646,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                       src={imageUrl(row.equipo_imagen, '120x120')}
                       teamId={row.equipo_id}
                       alt={row.equipo_nombre}
-                      size={30}
+                      size={standingCrestSize}
                     />
                   )}
 
@@ -502,7 +672,7 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
         {kind === 'mvp' && (
           <>
             <span className="poster-kicker">JUGADOR DEL PARTIDO</span>
-            <h1>{fields.headline.trim() || 'MVP'}</h1>
+            <PosterHeading template={template} aspectRatio={fields.aspectRatio || 'stories'}>{fields.headline.trim() || 'MVP'}</PosterHeading>
 
             <div className="poster-mvp">
               {fields.playerPhoto ? (
@@ -512,8 +682,12 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
                   alt={`Fotografía de ${fields.playerName}`}
                 />
               ) : (
-                <div className="mvp-number">
-                  {fields.playerNumber || '00'}
+                <div className="mvp-silhouette-card">
+                  <span className="mvp-fallback-accent" />
+                  <div className="mvp-fallback-inner">
+                    <Shield size={36} className="mvp-fallback-shield" />
+                    <b className="mvp-fallback-number">{fields.playerNumber || '★'}</b>
+                  </div>
                 </div>
               )}
 
@@ -533,14 +707,26 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
         {fields.message && (
           <p className="poster-message">{fields.message}</p>
         )}
+        </div>
       </main>
+
+      {fields.showSponsor && (fields.sponsorLogo || fields.sponsorName) && (
+        <div className="poster-sponsor-bar">
+          <small>PATROCINADOR OFICIAL</small>
+          {fields.sponsorLogo ? (
+            <img src={fields.sponsorLogo} alt={fields.sponsorName || 'Patrocinador'} />
+          ) : (
+            <strong>{fields.sponsorName}</strong>
+          )}
+        </div>
+      )}
 
       <footer className="poster-footer">
         {kind === 'standings' ? (
           <b>{club}</b>
         ) : (
           <>
-            <span>{fields.venue || 'MATCHSTUDIO'}</span>
+            <span>{fields.venue || club}</span>
             <span>
               {fields.showDate && formatDate(fields.date, fields.time)}
             </span>
@@ -555,21 +741,25 @@ const Poster = forwardRef<HTMLElement, Props>(function Poster(
 function TeamBadge({
   name,
   crest,
-  teamId
+  teamId,
+  template,
+  size
 }: {
   name: string
   crest: string
-  teamId?: number
+  teamId?: number | string
+  template?: TemplateStyle
+  size: number
 }) {
   return (
-    <div className="poster-team-badge">
+    <div className={`poster-team-badge ${template ? `team-badge-${template}` : ''}`}>
       <div className="poster-team-badge-circle">
         {crest ? (
           <CrestImage
             src={crest}
             teamId={teamId}
             alt={`Escudo de ${name}`}
-            size={84}
+            size={size}
             ignorePositionAdjustment
           />
         ) : (
